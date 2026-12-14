@@ -1,0 +1,4 @@
+/vendor/
+.env
+/storage/exports/*.csv
+/storage/logs/*.log

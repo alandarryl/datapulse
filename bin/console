@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use Dotenv\Dotenv;
+use Jonathan\Datapulse\Command\ScrapeRunCommand;
+use Jonathan\Datapulse\Command\ScrapePurgeCommand;
+use Symfony\Component\Console\Application;
+
+if (file_exists(dirname(__DIR__) . '/.env')) {
+    Dotenv::createImmutable(dirname(__DIR__))->safeLoad();
+}
+
+$application = new Application('DataPulse CLI', '1.0.0');
+$application->addCommand(new ScrapeRunCommand());
+$application->addCommand(new ScrapePurgeCommand());
+
+$application->run();
